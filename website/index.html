@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Same Ink</title>
+  <meta name="description"
+    content="Same Ink highlights code blocks in VS Code's Markdown preview with your current editor color theme." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.png" type="image/png" sizes="128x128" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&display=swap" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#top" aria-label="Same Ink">
+      <svg viewBox="0 0 256 256" aria-hidden="true">
+        <defs>
+          <linearGradient id="si-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2D4F67" />
+            <stop offset="1" stop-color="#16161D" />
+          </linearGradient>
+          <path id="si-drop" d="M128 28 C 128 28 52 110 52 160 A 76 76 0 0 0 204 160 C 204 110 128 28 128 28 Z" />
+          <clipPath id="si-clip">
+            <use href="#si-drop" />
+          </clipPath>
+        </defs>
+        <rect width="256" height="256" rx="56" fill="url(#si-bg)" />
+        <g clip-path="url(#si-clip)">
+          <rect width="128" height="256" fill="#1F1F28" />
+          <rect x="128" width="128" height="256" fill="#F2ECBC" />
+          <rect x="100" y="104" width="26" height="10" rx="5" fill="#D27E99" />
+          <rect x="132" y="104" width="26" height="10" rx="5" fill="#CC6D00" />
+          <rect x="78" y="128" width="22" height="10" rx="5" fill="#D27E99" />
+          <rect x="106" y="128" width="22" height="10" rx="5" fill="#E6C384" />
+          <rect x="128" y="128" width="12" height="10" rx="0" fill="#77713F" />
+          <rect x="146" y="128" width="32" height="10" rx="5" fill="#6F894E" />
+          <rect x="86" y="152" width="40" height="10" rx="5" fill="#FFA066" />
+          <rect x="132" y="152" width="22" height="10" rx="5" fill="#77713F" />
+          <rect x="160" y="152" width="22" height="10" rx="5" fill="#B35B79" />
+          <rect x="74" y="176" width="30" height="10" rx="5" fill="#E6C384" />
+          <rect x="110" y="176" width="18" height="10" rx="5" fill="#98BB6C" />
+          <rect x="128" y="176" width="34" height="10" rx="0" fill="#6F894E" />
+          <rect x="168" y="176" width="14" height="10" rx="5" fill="#CC6D00" />
+          <rect x="88" y="200" width="40" height="10" rx="5" fill="#727169" />
+          <rect x="128" y="200" width="40" height="10" rx="0" fill="#8A8980" />
+        </g>
+        <use href="#si-drop" fill="none" stroke="#DCD7BA" stroke-opacity="0.9" stroke-width="5" />
+        <path d="M108 66 C 100 76 92 86 86 96" fill="none" stroke="#DCD7BA" stroke-opacity="0.45" stroke-width="6"
+          stroke-linecap="round" />
+      </svg>
+      Same Ink
+    </a>
+    <nav class="nav-links" aria-label="Links">
+      <a href="#features" class="hide-sm">Features</a>
+      <a href="#setup" class="hide-sm">Setup</a>
+      <a href="https://github.com/paccodes/same-ink" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+  <main id="top">
+    <div class="wrap hero">
+      <p class="eyebrow">
+        <span>VS Code extension</span><span>Markdown preview</span><span>v0.1.1</span><span>MIT</span>
+      </p>
+      <h1>
+        Code in the preview, in your editor's <span class="ink">ink</span>.
+      </h1>
+      <p class="lede">
+        VS Code's Markdown preview colors code blocks with its own fixed light
+        and dark palettes. Same Ink highlights them with
+        <strong>your current color theme</strong>, so a snippet in the preview
+        looks the same as the code you're writing.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://marketplace.visualstudio.com/items?itemName=metaphore.same-ink"
+          target="_blank" rel="noopener">Install from the Marketplace</a>
+        <a class="btn btn-ghost" href="https://open-vsx.org/extension/metaphore/same-ink" target="_blank"
+          rel="noopener">Open VSX</a>
+        <button class="copy" id="copy-install" type="button" aria-label="Copy the Quick Open install command">
+          <code>ext install metaphore.same-ink</code><span class="hint" id="copy-hint">Copy</span>
+        </button>
+      </div>
+    </div>
+    <section class="wrap demo-section" aria-labelledby="demo-title">
+      <h2 id="demo-title" class="control-label">
+        Try it: pick a theme, then switch Same Ink off and on
+      </h2>
+      <div class="controls">
+        <div class="select">
+          <span class="sw" aria-hidden="true"><i></i></span>
+          <select id="theme-select" aria-label="Editor color theme"></select>
+        </div>
+        <label class="toggle" for="same-ink-toggle">
+          <input type="checkbox" id="same-ink-toggle" checked />
+          <span class="track" aria-hidden="true"></span>
+          <span>Same Ink</span>
+        </label>
+      </div>
+      <div class="window">
+        <div class="titlebar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl"
+            id="win-title"></span><span class="spacer"></span>
+        </div>
+        <div class="panes">
+          <div class="pane">
+            <div class="tab"><span class="md">M↓</span><b>notes.md</b></div>
+            <div class="editor" id="editor" aria-label="Markdown source in the editor"></div>
+          </div>
+          <div class="pane">
+            <div class="tab">
+              <span class="md">M↓</span><b>Preview notes.md</b><span class="ghost">· Ctrl+Shift+V</span>
+            </div>
+            <div class="preview" aria-label="Rendered Markdown preview">
+              <h4>Blending inks</h4>
+              <p>Mix two colors with <code>blend</code>:</p>
+              <pre id="preview-code"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="readout" aria-live="polite">
+        <span>Preview token colors:
+          <strong id="readout-source"></strong></span>
+        <span id="readout-state"></span>
+      </div>
+    </section>
+    <section class="block tone-raised" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">What it does</span>
+          <h2 id="features-title">Your theme's colors, token for token.</h2>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--pink)"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c0 0-6 6.5-6 10.5a6 6 0 0 0 12 0C18 9.5 12 3 12 3z" />
+              </svg></span>
+            <h3>The exact token colors of your theme</h3>
+            <p>
+              Built-in or installed from an extension, Same Ink reads the
+              active theme file, follows <code>include</code> chains to any
+              depth, and colors every token the way the editor does.
+            </p>
+          </div>
+          <div class="feature">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange)"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              </svg></span>
+            <h3>Follows every theme switch</h3>
+            <p>
+              Pick another theme and the open preview recolors right away.
+              That includes VS Code switching between your light and dark
+              themes on its own with
+              <code>window.autoDetectColorScheme</code>.
+            </p>
+          </div>
+          <div class="feature">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h16M4 12h10M4 17h6" />
+                <path d="M17 15l2 2 3-4" />
+              </svg></span>
+            <h3>Grammars load on demand</h3>
+            <p>
+              Only the languages your document uses are loaded. A block in a
+              new language shows plain for a moment, then the preview
+              refreshes with highlighting.
+            </p>
+          </div>
+          <div class="feature">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M7 10l3 2-3 2M12 15h5" />
+              </svg></span>
+            <h3>Leaves the block itself alone</h3>
+            <p>
+              Background and border stay with the preview, so code blocks use
+              your theme's <code>textCodeBlock.background</code> and stand
+              apart from the page.
+            </p>
+          </div>
+        </div>
+        <div class="langs">
+          <span class="count">240+</span>
+          <span>languages through
+            <a href="https://shiki.style/languages" target="_blank" rel="noopener">Shiki</a>, aliases and any casing
+            included:</span>
+          <ul aria-label="Some of the supported languages">
+            <li>ts</li>
+            <li>tsx</li>
+            <li>js</li>
+            <li>python</li>
+            <li>rust</li>
+            <li>go</li>
+            <li>java</li>
+            <li>kotlin</li>
+            <li>swift</li>
+            <li>c</li>
+            <li>cpp</li>
+            <li>csharp</li>
+            <li>ruby</li>
+            <li>php</li>
+            <li>elixir</li>
+            <li>erlang</li>
+            <li>haskell</li>
+            <li>ocaml</li>
+            <li>fsharp</li>
+            <li>scala</li>
+            <li>clojure</li>
+            <li>lua</li>
+            <li>zig</li>
+            <li>nim</li>
+            <li>dart</li>
+            <li>julia</li>
+            <li>r</li>
+            <li>sql</li>
+            <li>graphql</li>
+            <li>bash</li>
+            <li>powershell</li>
+            <li>dockerfile</li>
+            <li>nix</li>
+            <li>terraform</li>
+            <li>yaml</li>
+            <li>toml</li>
+            <li>json</li>
+            <li>html</li>
+            <li>css</li>
+            <li>scss</li>
+            <li>vue</li>
+            <li>svelte</li>
+            <li>astro</li>
+            <li>latex</li>
+            <li>markdown</li>
+            <li>mdx</li>
+            <li>prisma</li>
+            <li>solidity</li>
+            <li>wasm</li>
+            <li>glsl</li>
+            <li>wgsl</li>
+            <li>vim</li>
+            <li>make</li>
+            <li>cmake</li>
+            <li>proto</li>
+            <li>racket</li>
+            <li>gleam</li>
+            <li>odin</li>
+            <li>elm</li>
+            <li>purescript</li>
+            <li class="more">+ 182 more</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="block tone-deep" id="setup" aria-labelledby="setup-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Setup</span>
+          <h2 id="setup-title">Install it, then open a preview.</h2>
+          <p>
+            No settings and no commands. Same Ink plugs into the built-in
+            Markdown preview and starts working right away.
+          </p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Install</h3>
+            <p>
+              Search for “Same Ink” in the Extensions view, or open Quick Open
+              and paste the install command.
+            </p>
+            <div class="keys">
+              <kbd>Ctrl</kbd>+<kbd>P</kbd><span>then</span><code>ext install metaphore.same-ink</code>
+            </div>
+          </li>
+          <li>
+            <h3>Open any Markdown preview</h3>
+            <p>
+              Your code blocks now match your theme. Switch themes whenever
+              you like; the preview keeps up.
+            </p>
+            <div class="keys">
+              <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd><span>· on macOS</span><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>V</kbd>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="block" aria-labelledby="limits-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Limitations</span>
+          <h2 id="limits-title">What it can't match.</h2>
+        </div>
+        <ul class="limits">
+          <li>
+            <strong>Legacy <code>.tmTheme</code> themes</strong><span>Themes in the old TextMate format only contribute
+              their base
+              colors, not token colors.</span>
+          </li>
+          <li>
+            <strong>Theme picker previews</strong><span>The preview follows the theme you select, not the themes you
+              hover over in the picker.</span>
+          </li>
+          <li>
+            <strong>Semantic highlighting</strong><span>Language servers don't run in the preview, so colors match the
+              editor's TextMate highlighting.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="closing" aria-label="Install Same Ink">
+      <div class="wrap">
+        <h2>One theme. Editor and preview.</h2>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://marketplace.visualstudio.com/items?itemName=metaphore.same-ink"
+            target="_blank" rel="noopener">Install Same Ink</a>
+          <a class="btn btn-ghost" href="https://github.com/paccodes/same-ink" target="_blank" rel="noopener">View the
+            source</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Same Ink · MIT License · Highlighting by
+        <a href="https://shiki.style" target="_blank" rel="noopener">Shiki</a></span>
+      <span class="links">
+        <a href="https://marketplace.visualstudio.com/items?itemName=metaphore.same-ink" target="_blank"
+          rel="noopener">Marketplace</a>
+        <a href="https://open-vsx.org/extension/metaphore/same-ink" target="_blank" rel="noopener">Open VSX</a>
+        <a href="https://github.com/paccodes/same-ink/issues" target="_blank" rel="noopener">Report an issue</a>
+      </span>
+    </div>
+  </footer>
+  <script src="themes.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>

@@ -44,7 +44,8 @@
     "publish:vsce": "vsce publish -i same-ink.vsix",
     "test": "tsc -p test && vitest run",
     "vscode:prepublish": "npm run compile",
-    "watch": "rolldown -c rolldown.config.mts -w"
+    "watch": "rolldown -c rolldown.config.mts -w",
+    "website": "npx --yes serve website"
   },
   "contributes": {
     "markdown.markdownItPlugins": true
