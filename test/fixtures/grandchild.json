@@ -1,4 +1,6 @@
 {
   "include": "child.json",
-  "tokenColors": [{ "scope": "keyword", "settings": { "foreground": "#555555" } }]
+  "tokenColors": [
+    { "scope": "keyword", "settings": { "foreground": "#555555" } }
+  ]
 }

@@ -37,6 +37,8 @@
   ],
   "scripts": {
     "compile": "tsc -p . && rolldown -c rolldown.config.mts",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "lint": "oxlint --type-aware --deny-warnings",
     "package": "vsce package --no-dependencies -o same-ink.vsix",
     "publish": "npm run package && npm run publish:vsce && npm run publish:ovsx",
@@ -61,6 +63,7 @@
     "@types/vscode": "^1.90.0",
     "@vscode/vsce": "^4.1.1",
     "ovsx": "^1.4.0",
+    "oxfmt": "^0.83.0",
     "oxlint": "^1.94.0",
     "oxlint-tsgolint": "^7.0.2007",
     "rolldown": "^1.2.19",

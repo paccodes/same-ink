@@ -8,13 +8,7 @@ import {
 } from "../src/theme";
 import type { ThemeContribution } from "../src/types";
 
-import {
-  ColorThemeKind,
-  extensions,
-  reset,
-  settings,
-  window,
-} from "./vscode";
+import { ColorThemeKind, extensions, reset, settings, window } from "./vscode";
 
 const fixture = (name: string) => join(__dirname, "fixtures", name);
 
@@ -109,7 +103,11 @@ describe("getThemeContributionAndExtensionPath", () => {
 
     expect(getThemeContributionAndExtensionPath("Monokai")).toEqual({
       extensionPath: "/ext/b",
-      themeContribution: { id: "Monokai", label: "Monokai Pro", path: "b.json" },
+      themeContribution: {
+        id: "Monokai",
+        label: "Monokai Pro",
+        path: "b.json",
+      },
     });
   });
 
