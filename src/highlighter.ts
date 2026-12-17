@@ -20,6 +20,8 @@ const grammarCache = new Map<string, Promise<LanguageRegistration>>();
 
 let grammarIndex: Record<string, string[]>;
 let highlighter: HighlighterCore;
+let pendingLanguageLoads = 0;
+let hasNewLanguages = false;
 
 async function readJson<T>(name: string): Promise<T> {
   return JSON.parse(
@@ -49,15 +51,25 @@ async function requestLanguage(language: string): Promise<void> {
     return;
   }
 
+  pendingLanguageLoads += 1;
+
   try {
     const grammars = await Promise.all(grammarIndex[language].map(readGrammar));
 
     await highlighter.loadLanguage(...grammars);
+
+    hasNewLanguages = true;
   } catch {
-    return;
+    // Leave the language unhighlighted.
   }
 
-  refreshPreview();
+  pendingLanguageLoads -= 1;
+
+  if (pendingLanguageLoads === 0 && hasNewLanguages) {
+    hasNewLanguages = false;
+
+    refreshPreview();
+  }
 }
 
 export async function createHighlighter(): Promise<void> {
