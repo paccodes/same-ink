@@ -2,6 +2,7 @@ import { readFile } from "fs/promises";
 import { join } from "path";
 import {
   createHighlighterCore,
+  hastToHtml,
   type HighlighterCore,
   isSpecialLang,
   type LanguageRegistration,
@@ -123,11 +124,19 @@ export function getHighlightedCodeBlock(
   }
 
   try {
-    return highlighter.codeToHtml(code, {
+    // Returns only the content of `<code>`, not shiki's `<pre>`: markdown-it
+    // outputs a highlight starting with `<pre` as is, which drops the
+    // `data-line` and `code-line` attributes the preview adds.
+    const [preElement] = highlighter.codeToHast(code, {
       lang,
       theme,
-      rootStyle: false,
-    });
+    }).children;
+    const [codeElement] =
+      preElement?.type === "element" ? preElement.children : [];
+
+    return codeElement?.type === "element"
+      ? hastToHtml(codeElement.children)
+      : "";
   } catch {
     return "";
   }
