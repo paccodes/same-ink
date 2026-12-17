@@ -209,4 +209,6 @@ themeSelect.addEventListener("change", () => {
   applyPreview();
 });
 sameInkToggle.addEventListener("change", applyPreview);
-copyButton.addEventListener("click", copyInstallCommand);
+copyButton.addEventListener("click", () => {
+  void copyInstallCommand();
+});
