@@ -59,9 +59,13 @@ export async function activate(context: ExtensionContext) {
 
   return {
     extendMarkdownIt(markdown: MarkdownIt): MarkdownIt {
+      const fallbackHighlight = markdown.options.highlight;
+
       return markdown.set({
-        highlight: (code: string, language: string) =>
-          getHighlightedCodeBlock(code, language, theme),
+        highlight: (code: string, language: string, attributes: string) =>
+          theme
+            ? getHighlightedCodeBlock(code, language, theme)
+            : (fallbackHighlight?.(code, language, attributes) ?? ""),
       });
     },
   };

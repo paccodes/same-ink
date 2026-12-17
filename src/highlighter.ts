@@ -106,12 +106,8 @@ export async function loadTheme(
 export function getHighlightedCodeBlock(
   code: string,
   language: string,
-  theme: string | undefined,
+  theme: string,
 ): string {
-  if (!theme) {
-    return "";
-  }
-
   const lang = language.trim().toLowerCase();
 
   if (
