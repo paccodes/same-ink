@@ -13,7 +13,37 @@ export interface FakeExtension {
   packageJSON: unknown;
 }
 
-export const extensions = { all: [] as FakeExtension[] };
+// An event whose listeners tests can fire by hand.
+class FakeEvent<T> {
+  private listeners: ((value: T) => unknown)[] = [];
+
+  readonly event = (listener: (value: T) => unknown) => {
+    this.listeners.push(listener);
+
+    return { dispose: () => {} };
+  };
+
+  fire(value: T): void {
+    for (const listener of this.listeners) {
+      void listener(value);
+    }
+  }
+
+  clear(): void {
+    this.listeners = [];
+  }
+}
+
+export const onDidChangeExtensions = new FakeEvent<void>();
+export const onDidChangeActiveColorTheme = new FakeEvent<void>();
+export const onDidChangeConfiguration = new FakeEvent<{
+  affectsConfiguration: (section: string) => boolean;
+}>();
+
+export const extensions = {
+  all: [] as FakeExtension[],
+  onDidChange: onDidChangeExtensions.event,
+};
 
 // Adds an extension contributing `themes`, as its package.json would.
 export function installExtension(
@@ -26,7 +56,10 @@ export function installExtension(
   });
 }
 
-export const window = { activeColorTheme: { kind: ColorThemeKind.Dark } };
+export const window = {
+  activeColorTheme: { kind: ColorThemeKind.Dark },
+  onDidChangeActiveColorTheme: onDidChangeActiveColorTheme.event,
+};
 
 export const settings = new Map<string, unknown>();
 
@@ -34,6 +67,7 @@ export const workspace = {
   getConfiguration: () => ({
     get: <T>(key: string): T | undefined => settings.get(key) as T | undefined,
   }),
+  onDidChangeConfiguration: onDidChangeConfiguration.event,
 };
 
 export const executedCommands: string[] = [];
@@ -51,4 +85,7 @@ export function reset(): void {
   window.activeColorTheme.kind = ColorThemeKind.Dark;
   settings.clear();
   executedCommands.length = 0;
+  onDidChangeActiveColorTheme.clear();
+  onDidChangeConfiguration.clear();
+  onDidChangeExtensions.clear();
 }
