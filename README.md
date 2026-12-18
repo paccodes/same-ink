@@ -35,7 +35,7 @@ No settings, no commands: install the extension and open any Markdown preview (`
 
 ## Limitations
 
-- Themes that use the legacy `.tmTheme` format only contribute their base colors, not token colors.
+- Themes whose token colors use the legacy `.tmTheme` format don't color tokens in the preview: code blocks show in a single color.
 - The preview follows the theme you select, not the themes you hover over in the theme picker.
 - Semantic highlighting from language servers isn't available in the preview, so colors match the editor's TextMate highlighting.
 
