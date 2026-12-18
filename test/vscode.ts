@@ -15,6 +15,17 @@ export interface FakeExtension {
 
 export const extensions = { all: [] as FakeExtension[] };
 
+// Adds an extension contributing `themes`, as its package.json would.
+export function installExtension(
+  extensionPath: string,
+  themes: { id?: string; label?: string; path: string; uiTheme?: string }[],
+): void {
+  extensions.all.push({
+    extensionPath,
+    packageJSON: { contributes: { themes } },
+  });
+}
+
 export const window = { activeColorTheme: { kind: ColorThemeKind.Dark } };
 
 export const settings = new Map<string, unknown>();
@@ -25,8 +36,19 @@ export const workspace = {
   }),
 };
 
+export const executedCommands: string[] = [];
+
+export const commands = {
+  executeCommand: (command: string): Promise<void> => {
+    executedCommands.push(command);
+
+    return Promise.resolve();
+  },
+};
+
 export function reset(): void {
   extensions.all = [];
   window.activeColorTheme.kind = ColorThemeKind.Dark;
   settings.clear();
+  executedCommands.length = 0;
 }

@@ -6,21 +6,17 @@ import {
   getThemeContributionAndExtensionPath,
   getThemeFile,
 } from "../src/theme";
-import type { ThemeContribution } from "../src/types";
 
-import { ColorThemeKind, extensions, reset, settings, window } from "./vscode";
+import {
+  ColorThemeKind,
+  extensions,
+  installExtension,
+  reset,
+  settings,
+  window,
+} from "./vscode";
 
 const fixture = (name: string) => join(__dirname, "fixtures", name);
-
-function installExtension(
-  extensionPath: string,
-  themes: ThemeContribution[],
-): void {
-  extensions.all.push({
-    extensionPath,
-    packageJSON: { contributes: { themes } },
-  });
-}
 
 beforeEach(reset);
 

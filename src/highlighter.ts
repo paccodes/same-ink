@@ -12,12 +12,10 @@ import { createOnigurumaEngine } from "shiki/engine/oniguruma";
 import { refreshPreview } from "./preview";
 import { getThemeContributionAndExtensionPath, getThemeFile } from "./theme";
 
-// Written by the build next to the bundle (see rolldown.config.mts).
-const grammarsPath = join(__dirname, "grammars");
-
 const requestedLanguages = new Set<string>();
 const grammarCache = new Map<string, Promise<LanguageRegistration>>();
 
+let grammarsPath: string;
 let grammarIndex: Record<string, string[]>;
 let highlighter: HighlighterCore;
 let pendingLanguageLoads = 0;
@@ -72,7 +70,14 @@ async function requestLanguage(language: string): Promise<void> {
   }
 }
 
-export async function createHighlighter(): Promise<void> {
+// Grammars are read from `grammarsDirectoryPath`: by default
+// the path to the folder the build writes next to the bundle
+// (see rolldown.config.mts).
+export async function createHighlighter(
+  grammarsDirectoryPath = join(__dirname, "grammars"),
+): Promise<void> {
+  grammarsPath = grammarsDirectoryPath;
+
   [grammarIndex, highlighter] = await Promise.all([
     readJson<Record<string, string[]>>("index"),
     createHighlighterCore({
